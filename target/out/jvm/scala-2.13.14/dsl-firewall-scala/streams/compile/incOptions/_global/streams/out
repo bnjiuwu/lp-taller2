@@ -1,0 +1,38 @@
+[0m[[0m[0mdebug[0m] [0m[0mCreated transactional ClassFileManager with tempDir = E:\CLONACION-DE-REPOS\lp-taller2\target\out\jvm\scala-2.13.14\dsl-firewall-scala\classes.bak[0m
+[0m[[0m[0mdebug[0m] [0m[0mAbout to delete class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0mWe backup class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0mCreated transactional ClassFileManager with tempDir = E:\CLONACION-DE-REPOS\lp-taller2\target\out\jvm\scala-2.13.14\dsl-firewall-scala\classes.bak[0m
+[0m[[0m[0mdebug[0m] [0m[0mAbout to delete class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0mWe backup class files:[0m
+[0m[[0m[0mdebug[0m] [0m[0mRegistering generated classes:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	sintaxis.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$PuntoRed.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Hello$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Accion.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$ReglaFirewall$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	parser$PuertoExtractor$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	sintaxis$ReglaStringOps$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	sintaxis$ReglaStringOps.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	parser.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Benchmark$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	parser$PuntoRedExtractor$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$PuntoRed$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$ReglaFirewall.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	parser$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Allow$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	sintaxis$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	parser$DireccionExtractor$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Direccion$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	parser$ReglaParser$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Deny$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Benchmark.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	Hello.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Udp$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	parser$ReglaExtractor$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Protocolo.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Tcp$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Direccion.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0m	modelo$Icmp$.class[0m
+[0m[[0m[0mdebug[0m] [0m[0mRemoving the temporary directory used for backing up class files: E:\CLONACION-DE-REPOS\lp-taller2\target\out\jvm\scala-2.13.14\dsl-firewall-scala\classes.bak[0m

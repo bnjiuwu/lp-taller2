@@ -1,0 +1,28 @@
+[0m[[0m[0mdebug[0m] [0m[0m[root] [zinc] IncrementalCompile -----------[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] IncrementalCompile.incrementalCompile[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] [inv] Initial changes[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]   full compilation[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] [inv] Initial invalidation outcome[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]   sources:[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]     ${BASE}/src/main/scala/Hello.scala[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] [inv] Recompiling all sources: number of invalidated sources > 50.0 percent of all sources[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] [inv] Cycle 1[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]   initially changed sources:[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]     ${BASE}/src/main/scala/Hello.scala[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]   sources selected for recompilation:[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]     ${BASE}/src/main/scala/Hello.scala[0m
+[0m[[0m[0minfo[0m] [0m[0m[root] compiling 1 Scala source to E:\CLONACION-DE-REPOS\lp-taller2\target\out\jvm\scala-2.13.14\dsl-firewall-scala\classes ...[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] Returning already retrieved and compiled bridge: C:\Users\Strix\AppData\Local\Coursier\Cache\v1\https\repo1.maven.org\maven2\org\scala-lang\scala2-sbt-bridge\2.13.14\scala2-sbt-bridge-2.13.14.jar.[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] [zinc] Running cached compiler 4f549240 for Scala compiler version 2.13.14[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] [zinc] The Scala compiler is invoked with:[0m
+[0m[[0m[0mdebug[0m] [0m[0m	-deprecation[0m
+[0m[[0m[0mdebug[0m] [0m[0m	-feature[0m
+[0m[[0m[0mdebug[0m] [0m[0m	-unchecked[0m
+[0m[[0m[0mdebug[0m] [0m[0m	-Xlint[0m
+[0m[[0m[0mdebug[0m] [0m[0m	-classpath[0m
+[0m[[0m[0mdebug[0m] [0m[0m	E:\CLONACION-DE-REPOS\lp-taller2\target\out\jvm\scala-2.13.14\dsl-firewall-scala\classes;C:\Users\Strix\AppData\Local\Coursier\Cache\v1\https\repo1.maven.org\maven2\org\scala-lang\scala-library\2.13.14\scala-library-2.13.14.jar[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] Scala compilation took 0.5972957 s[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] done compiling[0m
+[0m[[0m[0mdebug[0m] [0m[0m[root] [inv] Cycle 1 outcome[0m
+[0m[[0m[0mdebug[0m] [0m[0m[inv]   full compilation complete[0m
+[0m[[0m[0mdebug[0m] [0m[0mwrote ${OUT}/jvm/scala-2.13.14/dsl-firewall-scala/classes[0m

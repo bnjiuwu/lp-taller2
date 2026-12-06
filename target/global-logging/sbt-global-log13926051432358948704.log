@@ -1,0 +1,40 @@
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtStashOnFailure, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtMapExec 1d8f142d-1a1a-43e0-a920-ab01c79c3094 __8b29076a-a491-4cd8-a47c-26b78401276d, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(clean; compile, Some(__8b29076a-a491-4cd8-a47c-26b78401276d), Some(CommandSource(network-9)))[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/logMessage, {"type":4,"message":"Processing sbt/exec"})[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(clean, None, Some(CommandSource(network-9)))[0m
+[0m[[0m[0mdebug[0m] [0m[0munmatched Processing event for requestId None: None[0m
+[0m[[0m[0mdebug[0m] [0m[0mEvaluating tasks: clean[0m
+[0m[[0m[0mdebug[0m] [0m[0mRunning task... Cancel: Signal, check cycles: false, forcegc: true[0m
+[0m[[0m[32msuccess[0m] [0m[0melapsed time: 0 s, cache 0%, 1 onsite task[0m
+[0m[[0m[0mdebug[0m] [0m[0munmatched Done event for requestId None: None[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(compile, None, Some(CommandSource(network-9)))[0m
+[0m[[0m[0mdebug[0m] [0m[0munmatched Processing event for requestId None: None[0m
+[0m[[0m[0mdebug[0m] [0m[0mEvaluating tasks: Compile / compile[0m
+[0m[[0m[0mdebug[0m] [0m[0mRunning task... Cancel: Signal, check cycles: false, forcegc: true[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskStart, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436251,"message":"Compiling root","dataKind":"compile-task","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0minfo[0m] [0m[0m[root] compiling 1 Scala source to E:\CLONACION-DE-REPOS\lp-taller2\target\out\jvm\scala-2.13.14\dsl-firewall-scala\classes ...[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/logMessage, {"type":3,"message":"[root] compiling 1 Scala source to E:\\CLONACION-DE-REPOS\\lp-taller2\\target\\out\\jvm\\scala-2.13.14\\dsl-firewall-scala\\classes ..."})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436468,"message":"Compiling root (15%)","total":26,"progress":15,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436469,"message":"Compiling root (15%)","total":26,"progress":15,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436508,"message":"Compiling root (30%)","total":26,"progress":30,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436513,"message":"Compiling root (30%)","total":26,"progress":30,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436652,"message":"Compiling root (50%)","total":26,"progress":50,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436652,"message":"Compiling root (50%)","total":26,"progress":50,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436740,"message":"Compiling root (65%)","total":26,"progress":65,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436740,"message":"Compiling root (65%)","total":26,"progress":65,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436751,"message":"Compiling root (80%)","total":26,"progress":80,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436751,"message":"Compiling root (80%)","total":26,"progress":80,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436854,"message":"Compiling root (100%)","total":26,"progress":100,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskProgress, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436854,"message":"Compiling root (100%)","total":26,"progress":100,"dataKind":"compile-progress","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskFinish, {"taskId":{"id":"11","parents":[]},"eventTime":1796591436951,"message":"Compiled root","status":1,"dataKind":"compile-report","data":{"target":{"uri":"file:/E:/CLONACION-DE-REPOS/lp-taller2/#root/Compile"},"errors":0,"warnings":0,"time":700}})[0m
+[0m[[0m[32msuccess[0m] [0m[0melapsed time: 1 s, cache 0%, 3 onsite tasks[0m
+[0m[[0m[0mdebug[0m] [0m[0munmatched Done event for requestId None: None[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtCompleteExec 1d8f142d-1a1a-43e0-a920-ab01c79c3094, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(resumeFromFailure, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtPopOnFailure, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtReportResult 1d8f142d-1a1a-43e0-a920-ab01c79c3094, Some(1d8f142d-1a1a-43e0-a920-ab01c79c3094), Some(CommandSource(network-9)))[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/logMessage, {"type":4,"message":"Processing sbt/exec"})[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(shell, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, shutdown, [false,null])[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, shutdown, [true,null])[0m

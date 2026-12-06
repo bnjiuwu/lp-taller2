@@ -1,0 +1,5 @@
+[debug] [lp-taller2-build] [zinc] IncrementalCompile -----------
+[debug] [lp-taller2-build] IncrementalCompile.incrementalCompile
+[debug] [lp-taller2-build] [inv] Initial changes
+[debug] [inv]   full compilation
+[debug] wrote ${OUT}/jvm/scala-3.9.0/lp-taller2-build/classes
