@@ -2,12 +2,13 @@ package cl.universidad.lp.firewall
 
 import munit.FunSuite
 import modelo._
+import parser.{DireccionExtractor, PuertoExtractor, ReglaExtractor}
 import sintaxis._
 
 class HelloSpec extends FunSuite {
 
   // ==========================================================================
-  // 1. CASOS VALIDOS (Protocolos, acciones, CIDR y puertos)
+  // 1. CASOS VALIDOS Y PATTERN MATCHING DIRECTO CON EXTRACTORES
   // ==========================================================================
 
   test("Regla valida: ALLOW TCP con puerto en destino") {
@@ -51,7 +52,37 @@ class HelloSpec extends FunSuite {
 
   test("Regla valida: DENY TCP sin CIDR y con puertos en origen y destino") {
     val res = "DENY TCP 203.0.113.7:50120 -> 10.0.0.5:22".analizarRegla()
-    assert(res.isRight)
+    val esperado = Right(
+      ReglaFirewall(
+        Deny,
+        Tcp,
+        PuntoRed(Direccion(203, 0, 113, 7, None), Some(50120)),
+        PuntoRed(Direccion(10, 0, 0, 5, None), Some(22))
+      )
+    )
+    assertEquals(res, esperado)
+  }
+
+  test("Pattern matching directo: descomposicion mediante ReglaExtractor y extractores hijos") {
+    val extraido = "ALLOW TCP 192.168.1.10/24 -> 10.0.0.5:443" match {
+      case ReglaExtractor(ReglaFirewall(Allow, Tcp, PuntoRed(dirOrig, None), PuntoRed(dirDest, Some(443)))) =>
+        Some((dirOrig.cidr, dirDest.octeto4))
+      case _ =>
+        None
+    }
+    assertEquals(extraido, Some((Some(24), 5)))
+
+    val puertoExtraido = "8080" match {
+      case PuertoExtractor(p) => p
+      case _                  => -1
+    }
+    assertEquals(puertoExtraido, 8080)
+
+    val dirExtraida = "10.0.0.1/8" match {
+      case DireccionExtractor(d) => d.cidr
+      case _                     => None
+    }
+    assertEquals(dirExtraida, Some(8))
   }
 
   // ==========================================================================
@@ -72,8 +103,16 @@ class HelloSpec extends FunSuite {
   }
 
   test("Caso limite: tolerancia a multiples espacios y tabulaciones") {
-    val res = "   DENY    TCP   192.168.0.1   ->   10.0.0.2:8080   ".analizarRegla()
-    assert(res.isRight)
+    val res = "   DENY \t  TCP   192.168.0.1   ->   10.0.0.2:8080   ".analizarRegla()
+    val esperado = Right(
+      ReglaFirewall(
+        Deny,
+        Tcp,
+        PuntoRed(Direccion(192, 168, 0, 1, None), None),
+        PuntoRed(Direccion(10, 0, 0, 2, None), Some(8080))
+      )
+    )
+    assertEquals(res, esperado)
   }
 
   test("Caso limite: normalizacion de mayusculas y minusculas en accion y protocolo") {
@@ -91,6 +130,20 @@ class HelloSpec extends FunSuite {
     )
   }
 
+  test("Invariante del AST: el modelo impide construir estados ilegales") {
+    intercept[IllegalArgumentException] {
+      Direccion(256, 0, 0, 1, None)
+    }
+    intercept[IllegalArgumentException] {
+      ReglaFirewall(
+        Allow,
+        Icmp,
+        PuntoRed(Direccion(10, 0, 0, 1, None), Some(80)),
+        PuntoRed(Direccion(10, 0, 0, 2, None), None)
+      )
+    }
+  }
+
   // ==========================================================================
   // 3. CASOS ERRONEOS (Verificacion de rechazo y mensaje de error descriptivo)
   // ==========================================================================
@@ -99,7 +152,7 @@ class HelloSpec extends FunSuite {
     val res = "ALLOW TCP 256.168.1.1 -> 10.0.0.5:443".analizarRegla()
     assertEquals(
       res,
-      Left("Error de direccion/puerto en origen: '256.168.1.1' fuera de rango o mal formado.")
+      Left("Error de direccion en origen: octeto fuera de rango (0..255) en '256.168.1.1'.")
     )
   }
 
@@ -107,7 +160,7 @@ class HelloSpec extends FunSuite {
     val res = "ALLOW TCP 192.168.1.1 -> 10.0.0.5:65536".analizarRegla()
     assertEquals(
       res,
-      Left("Error de direccion/puerto en destino: '10.0.0.5:65536' fuera de rango o mal formado.")
+      Left("Error de puerto en destino: '65536' fuera de rango (0..65535) o mal formado.")
     )
   }
 
@@ -115,7 +168,7 @@ class HelloSpec extends FunSuite {
     val res = "DENY UDP 10.0.0.0/33 -> 172.16.0.1:53".analizarRegla()
     assertEquals(
       res,
-      Left("Error de direccion/puerto en origen: '10.0.0.0/33' fuera de rango o mal formado.")
+      Left("Error de direccion en origen: mascara CIDR invalida en '10.0.0.0/33' (esperado /0..32).")
     )
   }
 
@@ -135,10 +188,16 @@ class HelloSpec extends FunSuite {
     )
   }
 
-  test("Error semantico: protocolo ICMP con puerto especificado") {
-    val res = "ALLOW ICMP 192.168.1.1 -> 8.8.8.8:53".analizarRegla()
+  test("Error semantico: protocolo ICMP con puerto en destino y en origen") {
+    val resDestino = "ALLOW ICMP 192.168.1.1 -> 8.8.8.8:53".analizarRegla()
     assertEquals(
-      res,
+      resDestino,
+      Left("Error semantico: el protocolo ICMP no admite especificacion de puertos.")
+    )
+
+    val resOrigen = "DENY ICMP 192.168.1.1:1234 -> 8.8.8.8".analizarRegla()
+    assertEquals(
+      resOrigen,
       Left("Error semantico: el protocolo ICMP no admite especificacion de puertos.")
     )
   }
@@ -147,7 +206,7 @@ class HelloSpec extends FunSuite {
     val res = "DENY TCP 192.168.1 -> 10.0.0.5:22".analizarRegla()
     assertEquals(
       res,
-      Left("Error de direccion/puerto en origen: '192.168.1' fuera de rango o mal formado.")
+      Left("Error de direccion en origen: '192.168.1' debe tener exactamente 4 octetos IPv4.")
     )
   }
 
@@ -164,6 +223,48 @@ class HelloSpec extends FunSuite {
     assertEquals(
       res,
       Left("Error estructural: formato esperado '<ACCION> <PROTOCOLO> <ORIGEN> -> <DESTINO>', recibido 'ALLOW TCP 192.168.1.1 10.0.0.5:443'.")
+    )
+  }
+
+  test("Error: delimitadores colgantes (':' y '/')") {
+    val puertoColgante = "ALLOW TCP 192.168.1.1: -> 10.0.0.5:80".analizarRegla()
+    assertEquals(
+      puertoColgante,
+      Left("Error de puerto en origen: '' fuera de rango (0..65535) o mal formado.")
+    )
+
+    val cidrColgante = "ALLOW TCP 192.168.1.1/ -> 10.0.0.5:80".analizarRegla()
+    assertEquals(
+      cidrColgante,
+      Left("Error de direccion en origen: mascara CIDR invalida en '192.168.1.1/' (esperado /0..32).")
+    )
+  }
+
+  test("Error: dobles delimitadores (':80:90' y '/24/8')") {
+    val doblePuerto = "ALLOW TCP 192.168.1.1 -> 10.0.0.5:80:90".analizarRegla()
+    assertEquals(
+      doblePuerto,
+      Left("Error de formato en destino: '10.0.0.5:80:90' contiene multiples ':' o delimitador invalido.")
+    )
+
+    val dobleCidr = "ALLOW TCP 192.168.1.1/24/8 -> 10.0.0.5:80".analizarRegla()
+    assertEquals(
+      dobleCidr,
+      Left("Error de direccion en origen: '192.168.1.1/24/8' contiene multiples '/' o formato invalido.")
+    )
+  }
+
+  test("Error: valores negativos en octetos o puertos") {
+    val octetoNeg = "ALLOW TCP -1.168.1.1 -> 10.0.0.5:80".analizarRegla()
+    assertEquals(
+      octetoNeg,
+      Left("Error de direccion en origen: octeto no numerico o negativo en '-1.168.1.1'.")
+    )
+
+    val puertoNeg = "ALLOW TCP 192.168.1.1 -> 10.0.0.5:-80".analizarRegla()
+    assertEquals(
+      puertoNeg,
+      Left("Error de puerto en destino: '-80' fuera de rango (0..65535) o mal formado.")
     )
   }
 }
